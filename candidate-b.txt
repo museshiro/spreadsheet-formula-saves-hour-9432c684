@@ -1,0 +1,22 @@
+Messy email list → clean, unique, sorted, in one spill
+
+Formula (Excel 365) — paste in B2, raw list in A2:A1000:
+=SORT(UNIQUE(FILTER(LOWER(TRIM(A2:A1000)),TRIM(A2:A1000)<>"")))
+
+Example (A=Raw input, B=Result; quotes show stray spaces):
+A | B
+" Ana@Mail.com " | ana@mail.com
+ana@mail.com | bob@mail.com
+BOB@mail.com | cici@mail.com
+" bob@MAIL.com" |
+Cici@Mail.com |
+(blank) |
+
+When: cleaning a signup/mailing list before import — replaces manual duplicate-hunting, case-fixing, and sorting by hand.
+
+Error checklist:
+- Text only: TRIM/LOWER turn numbers/dates into text → use for emails/names, not amounts or dates.
+- #SPILL! → clear the cells below/right of B2 so the result can spill.
+- Misspelled duplicates still pass (ana@ vs anna@) → eyeball neighbours in the sorted output; no formula guesses intent.
+- Over 999 rows → extend the range (A2:A5000) in both places in the formula.
+- Blank/spaces-only rows drop out → a vanished row held only spaces; retype the address.
